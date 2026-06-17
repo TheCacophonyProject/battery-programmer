@@ -1,0 +1,26 @@
+name: battery-programmer
+arch: arm64
+platform: linux
+version: ${VERSION}
+
+depends:
+  - python3
+  - python3-rpi.gpio
+
+contents:
+  - src: battery-programmer
+    dst: /usr/bin/battery-programmer
+    file_info:
+      mode: 0755
+
+  - src: _release/battery-programmer.service
+    dst: /etc/systemd/system/battery-programmer.service
+
+  - type: dir
+    dst: /etc/battery-programmer
+
+  - src: _release/battery-firmware.hex
+    dst: /etc/battery-programmer/battery-firmware.hex
+
+scripts:
+  postinstall: _release/postinstall.sh
